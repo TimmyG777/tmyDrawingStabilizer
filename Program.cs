@@ -42,7 +42,6 @@ public readonly record struct Point2D(double X, double Y)
 
 
 
-
 public sealed class AdaptiveStabilizer{
 	private readonly double _minCutoff;
 	private Point2D _smoothedPos;
