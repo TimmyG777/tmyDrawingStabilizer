@@ -1,0 +1,15 @@
+F:\dev\tmy-DrawingStabilizer\bin\Debug\net10.0\tmy-DrawingStabilizer.exe
+F:\dev\tmy-DrawingStabilizer\bin\Debug\net10.0\tmy-DrawingStabilizer.deps.json
+F:\dev\tmy-DrawingStabilizer\bin\Debug\net10.0\tmy-DrawingStabilizer.runtimeconfig.json
+F:\dev\tmy-DrawingStabilizer\bin\Debug\net10.0\tmy-DrawingStabilizer.dll
+F:\dev\tmy-DrawingStabilizer\bin\Debug\net10.0\tmy-DrawingStabilizer.pdb
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\tmy-DrawingStabilizer.GeneratedMSBuildEditorConfig.editorconfig
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\tmy-DrawingStabilizer.AssemblyInfoInputs.cache
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\tmy-DrawingStabilizer.AssemblyInfo.cs
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\tmy-DrawingStabilizer.csproj.CoreCompileInputs.cache
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\tmy-DrawingStabilizer.sourcelink.json
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\tmy-DrawingStabilizer.dll
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\refint\tmy-DrawingStabilizer.dll
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\tmy-DrawingStabilizer.pdb
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\tmy-DrawingStabilizer.genruntimeconfig.cache
+F:\dev\tmy-DrawingStabilizer\obj\Debug\net10.0\ref\tmy-DrawingStabilizer.dll
