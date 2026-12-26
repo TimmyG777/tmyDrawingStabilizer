@@ -1,0 +1,5 @@
+F:\dev\tmy-DrawingStabilizer\bin\Release\net10.0-windows\publish\tmy-DrawingStabilizer.exe
+F:\dev\tmy-DrawingStabilizer\bin\Release\net10.0-windows\publish\tmy-DrawingStabilizer.dll
+F:\dev\tmy-DrawingStabilizer\bin\Release\net10.0-windows\publish\tmy-DrawingStabilizer.deps.json
+F:\dev\tmy-DrawingStabilizer\bin\Release\net10.0-windows\publish\tmy-DrawingStabilizer.runtimeconfig.json
+F:\dev\tmy-DrawingStabilizer\bin\Release\net10.0-windows\publish\tmy-DrawingStabilizer.pdb

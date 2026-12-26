@@ -1,0 +1,51 @@
+APPENDIX A - 1eFILTER
+Algorithm 1: 1eﬁlter
+EXT: First time ﬂag: ﬁrstTime set to true
+Data update rate: rate
+Minimum cutoff frequency: mincutoff
+Cutoff slope: beta
+Low-pass ﬁlter: xﬁlt
+Cutoff frequency for derivate: dcutoff
+Low-pass ﬁlter for derivate: dxﬁlt
+IN : Noisy sample value: x
+OUT: Filtered sample value
+1if ﬁrstTime then
+2ﬁrstTime ←false
+3dx ←0
+4else
+5dx ←(x-xﬁlt.hatxprev()) * rate
+6end
+7edx ←dxﬁlt.ﬁlter(dx, alpha(rate,dcutoff ))
+8cutoff ←mincutoff +beta * |edx|
+9return xﬁlt.ﬁlter(x, alpha(rate,cutoff ))
+Algorithm 2: Filter method of Low-pass ﬁlter
+EXT: First time ﬂag: ﬁrstTime set to true
+IN : Noisy sample value : x
+Alpha value : alpha
+OUT: Filtered value
+1if ﬁrstTime then
+2ﬁrstTime ←false
+3hatxprev ←x
+4end
+5hatx ←alpha *x+ (1 - alpha) * hatxprev
+6hatxprev ←hatx
+7return hatx
+Algorithm 3: Alpha computation
+IN : Data update rate in Hz: rate
+Cutoff frequency in Hz: cutoff
+OUT: Alpha value for low-pass ﬁlter
+1tau ←1.0 / (2*π*cutoff )
+2te ←1.0 / rate
+3return 1.0 / (1.0 + tau/te)
+
+
+
+
+
+
+{
+		if (minCutoff <= 0 || !double.IsFinite(minCutoff))
+			throw new ArgumentOutOfRangeException(nameof(minCutoff));
+
+		_minCutoff = minCutoff;
+}
