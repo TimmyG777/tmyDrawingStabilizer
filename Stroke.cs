@@ -97,7 +97,7 @@ internal sealed class MouseAssist : IDisposable
             var point = Marshal.PtrToStructure<Point>(data);
             if (message == 0x201)
             {
-                dragging = GetAncestor(WindowFromPoint(point), 2) != owner;
+                dragging = GetAncestor(WindowFromPoint(point), 3) != owner;
                 lastMove = Now;
                 target = stroke.Start(new(point.X, point.Y), lastMove);
             }

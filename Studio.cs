@@ -10,21 +10,33 @@ internal sealed class Studio : Form
     readonly Label status = new();
     readonly List<TrackBar> bars = [];
     MouseAssist? assist;
-    bool shortcut;
+    bool shortcut, traceShortcut;
+    TraceControls? traceControls;
     Tuning current = new();
 
     [STAThread]
     static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
-        if (args.Contains("--self-test")) { Check(); return; }
+        if (args.Contains("--self-test"))
+        {
+            try { Check(); TraceChecks.Run(); }
+            catch (Exception ex)
+            {
+                // Optional report path supports automated checks of the WinExe entry point.
+                int report = Array.IndexOf(args, "--test-report");
+                if (report >= 0 && report + 1 < args.Length) File.WriteAllText(args[report + 1], ex.ToString());
+                Environment.ExitCode = 1;
+            }
+            return;
+        }
         using var single = new Mutex(true, "Local\\tmyDrawingStabilizer", out bool first);
         if (first) Application.Run(new Studio());
     }
 
     public Studio()
     {
-        Text = "tmy  /  Drawing Stabilizer";
+        Text = "tmy  /  Drawing Suite";
         BackColor = Color.FromArgb(24, 28, 36);
         ForeColor = Color.WhiteSmoke;
         Font = new Font("Segoe UI", 10);
@@ -54,7 +66,10 @@ internal sealed class Studio : Form
             }
             Controls.Add(c);
         }
-        Place(new Label { Font = new Font("Segoe UI", 18, FontStyle.Bold) }, "Stroke studio", 22, 15, 300, 44);
+        Place(new Label { Font = new Font("Segoe UI", 18, FontStyle.Bold) }, "Drawing suite", 22, 15, 300, 44);
+        var tracing = new Button();
+        Place(tracing, "Image tracing", 330, 16, 172, 40);
+        tracing.Click += (_, _) => OpenTracing();
         Place(toggle, "Enable desktop smoothing", 520, 16, 256, 40);
         toggle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         toggle.Click += (_, _) => Switch();
@@ -111,8 +126,22 @@ internal sealed class Studio : Form
     {
         base.OnShown(e);
         shortcut = MouseAssist.RegisterHotKey(Handle, 1, 0x4003, 0x53);
+        traceShortcut = MouseAssist.RegisterHotKey(Handle, 2, 0x4003, 0x54);
         if (status.Text == "") ShowStatus();
     }
+    void OpenTracing()
+    {
+        if (traceControls is { IsDisposed: false })
+        {
+            if (traceControls.WindowState == FormWindowState.Minimized) traceControls.WindowState = FormWindowState.Normal;
+            traceControls.Activate();
+            return;
+        }
+        traceControls = new TraceControls(traceShortcut);
+        traceControls.FormClosed += (_, _) => traceControls = null;
+        traceControls.Show(this);
+    }
+
     void ShowStatus() => status.Text = (assist == null ? "Desktop off   /   Preview active" : "Desktop on   /   All external left-button drags")
         + (shortcut ? "      ·      Ctrl + Alt + S to toggle" : "      ·      Shortcut unavailable");
     void Switch()
@@ -126,13 +155,19 @@ internal sealed class Studio : Form
     }
     protected override void WndProc(ref Message m)
     {
-        if (m.Msg == 0x312 && m.WParam == 1) { Switch(); return; }
+        if (m.Msg == 0x312)
+        {
+            if (m.WParam == 1) { Switch(); return; }
+            if (m.WParam == 2) { traceControls?.ToggleOverlay(); return; }
+        }
         base.WndProc(ref m);
     }
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         assist?.Dispose();
         if (shortcut) MouseAssist.UnregisterHotKey(Handle, 1);
+        if (traceShortcut) MouseAssist.UnregisterHotKey(Handle, 2);
+        traceControls?.Dispose();
         try
         {
             Directory.CreateDirectory(folder);

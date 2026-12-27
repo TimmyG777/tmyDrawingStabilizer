@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("tmy-DrawingStabilizer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c0036bf27b8c72f7ccef45750fec315125341a2d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c39e644af96e0197a67b9a43a3d520da137157f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("tmy-DrawingStabilizer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("tmy-DrawingStabilizer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
